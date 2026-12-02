@@ -27,7 +27,7 @@ fn read_file() -> Option<Vec<Count>> {
         let mut vec_counts: Vec<Count> = Vec::new();
 
         for (k, v) in counts.iter() {
-            vec_counts.push(Count{id: *k, count: *v});
+            vec_counts.push(Count { id: *k, count: *v });
         }
 
         return Some(vec_counts);
@@ -74,8 +74,6 @@ pub fn part2() -> i32 {
         return -1;
     }
 }
-
-
 
 #[cfg(test)]
 mod tests {
