@@ -5,7 +5,7 @@ struct Count {
     count: i32,
 }
 
-pub fn run() -> i32 {
+fn read_file() -> Option<Vec<Count>> {
     let input = std::fs::read_to_string("data/day01.txt");
 
     let mut counts: HashMap<i32, i32> = HashMap::new();
@@ -30,8 +30,19 @@ pub fn run() -> i32 {
             vec_counts.push(Count{id: *k, count: *v});
         }
 
-        vec_counts.sort_by(|a, b| b.count.cmp(&a.count));
-        let top_counts = &vec_counts[0..3];
+        return Some(vec_counts);
+    } else {
+        return None;
+    }
+}
+
+pub fn part1() -> i32 {
+    let vec_counts = read_file();
+
+    if vec_counts.is_some() {
+        let mut counts = vec_counts.unwrap();
+        counts.sort_by(|a, b| b.count.cmp(&a.count));
+        let top_counts = &counts[0..3];
 
         let mut multiply_result: i32 = 1;
         for c in top_counts {
@@ -45,14 +56,42 @@ pub fn run() -> i32 {
     }
 }
 
+pub fn part2() -> i32 {
+    let vec_counts = read_file();
+
+    if vec_counts.is_some() {
+        let mut counts = vec_counts.unwrap();
+        counts.sort_by(|a, b| a.count.cmp(&b.count));
+        let top_counts = &counts[0..3];
+
+        let mut multiply_result: i32 = 1;
+        for c in top_counts {
+            multiply_result *= c.id;
+        }
+
+        return multiply_result;
+    } else {
+        return -1;
+    }
+}
+
+
+
 #[cfg(test)]
 mod tests {
     use super::*;
 
     #[test]
-    fn test_day01() {
-        let result = run();
+    fn test_day01_part1() {
+        let result = part1();
         println!("{}", result);
         assert_eq!(result, 558775350);
+    }
+
+    #[test]
+    fn test_day01_part2() {
+        let result = part2();
+        println!("{}", result);
+        assert_eq!(result, 85599756);
     }
 }
